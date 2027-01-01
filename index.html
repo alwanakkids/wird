@@ -1,1 +1,83 @@
-<!doctype html><meta charset="utf-8"><title>ورد</title><h1>ورد</h1>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>وِرد — احفظ القرآن من موبايلك</title>
+<meta name="theme-color" content="#17564A">
+<meta name="description" content="وِرد: وردك من القرآن كل يوم على شاشة موبايلك، تسمعه وتسمّعه بصوتك، وتشوف وصلت لفين. مجاني ومن غير إعلانات، والمصحف كامل برواية حفص عن عاصم.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="وِرد">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-mark">وِرد</div>
+  <div class="splash-sub">بيوصل النص…</div>
+</div>
+
+<header id="appbar">
+  <button id="backBtn" class="icon-btn" aria-label="رجوع" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="appbar-title">
+    <span id="appbarTitle">وِرد</span>
+    <span id="appbarSub"></span>
+  </div>
+  <button id="hijriBtn" class="icon-btn" aria-label="التاريخ" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<nav id="tabs" role="tablist">
+  <button class="tab" data-tab="home" role="tab">
+    <svg viewBox="0 0 24 24" width="23" height="23"><path d="M4 11.5 12 4.5l8 7V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>وردي</span>
+  </button>
+  <button class="tab" data-tab="mushaf" role="tab">
+    <svg viewBox="0 0 24 24" width="23" height="23"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 18.5V20.5h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>المصحف</span>
+  </button>
+  <button class="tab tab-mic" data-tab="recite" role="tab">
+    <svg viewBox="0 0 24 24" width="26" height="26"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>تسميع</span>
+  </button>
+  <button class="tab" data-tab="progress" role="tab">
+    <svg viewBox="0 0 24 24" width="23" height="23"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>تقدمي</span>
+  </button>
+  <button class="tab" data-tab="settings" role="tab">
+    <svg viewBox="0 0 24 24" width="23" height="23"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span>إعدادات</span>
+  </button>
+</nav>
+
+<div id="sheetWrap" class="sheet-wrap" hidden>
+  <div class="sheet-backdrop" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true"><div id="sheetBody"></div></div>
+</div>
+
+<div id="player" class="player" hidden>
+  <div class="player-info"><span id="playerTitle"></span><span id="playerSub"></span></div>
+  <div class="player-controls">
+    <button id="playerPrev" class="icon-btn" aria-label="السابق">‹</button>
+    <button id="playerToggle" class="icon-btn player-toggle" aria-label="تشغيل">▶</button>
+    <button id="playerNext" class="icon-btn" aria-label="التالي">›</button>
+    <button id="playerClose" class="icon-btn" aria-label="إغلاق">✕</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<audio id="audio" preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
