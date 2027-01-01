@@ -263,6 +263,10 @@ function go(name, opts) {
   fn(view, opts || {});
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 }
+window.addEventListener('hashchange', () => {
+  const h = (location.hash || '').replace('#/', '');
+  if (VIEWS[h] && h !== currentView) go(h);
+});
 $$('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.tab)));
 $('#backBtn').addEventListener('click', () => go('home'));
 $('#playerToggle').addEventListener('click', () => {
