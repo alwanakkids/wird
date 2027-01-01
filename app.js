@@ -767,7 +767,7 @@ VIEWS.recite = function (view) {
     <div class="verse-dots">${S.list.map((x, i) => `<i class="${i < S.i ? 'done' : i === S.i ? 'now' : ''}"></i>`).join('')}</div>
     <div class="recite-wrap">
       <div class="recite-words" id="reciteWords">
-        ${words.map((w, i) => `<span class="w hidden ${i === 0 ? 'next' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ')}
+        ${words.map((w, i) => `<span class="w masked ${i === 0 ? 'next' : ''}" data-i="${i}">${esc(w)}</span>`).join(' ')}
       </div>
       <div class="heard" id="heardText">${SR ? 'دوس على الميكروفون واقرأ بالصوت' : 'المتصفح ده مش بيدعم التسميع بالصوت — دوس على الكلمة بعد ما تقولها'}</div>
       <div class="recite-status" id="reciteStatus"></div>
@@ -792,7 +792,7 @@ VIEWS.recite = function (view) {
   function paint() {
     spans.forEach((el, i) => {
       const st = S.revealed[i];
-      el.classList.toggle('hidden', !st);
+      el.classList.toggle('masked', !st);
       el.classList.toggle('shown', !!st);
       el.classList.toggle('hinted', st === 2);
       el.classList.toggle('next', !st && i === S.pos);
@@ -897,6 +897,7 @@ VIEWS.recite = function (view) {
     } catch (e) { toast('الصوت مش شغال هنا'); }
   }
 
+  window.__wirdHeard = handleHeard;
   $('#micBtn').onclick = () => { if (S.micOn) stopMic(); else startMic(); };
   $('#hintBtn').onclick = () => {
     if (S.hints >= 3) { toast('التلميحات خلصت'); return; }
@@ -908,7 +909,7 @@ VIEWS.recite = function (view) {
   $('#skipVerse').onclick = () => { S.results.push({ v, words: words.length, hinted: words.length }); if (S.i + 1 < S.list.length) { S.i++; go('recite'); } else finishRecite(); };
   spans.forEach(el => {
     el.onclick = () => {
-      if (!el.classList.contains('hidden')) return;
+      if (!el.classList.contains('masked')) return;
       const i = +el.dataset.i;
       if (i === S.pos) revealNext(false);
       else { S.revealed[i] = 1; paint(); }
