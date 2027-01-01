@@ -518,9 +518,9 @@ VIEWS.progress = function (view) {
           <circle cx="50" cy="50" r="42" fill="none" stroke="#EDE7D7" stroke-width="9"/>
           <circle cx="50" cy="50" r="42" fill="none" stroke="#17564A" stroke-width="9" stroke-linecap="round"
             stroke-dasharray="${dash}" stroke-dashoffset="${dash * (1 - st.pct)}" transform="rotate(-90 50 50)"/>
-          <text x="50" y="54" text-anchor="middle" font-size="17" font-weight="700" fill="#17564A">${pct}%</text>
         </svg>
         <div>
+          <div style="font-weight:700;font-size:20px;color:var(--green)">${ar(pct)}٪ من المصحف</div>
           <div style="font-weight:700;font-size:16px">${ar(st.verses)} آية من ${ar(TOTAL_VERSES)}</div>
           <div class="muted">${ar(st.surahs)} سورة كاملة · ${ar(st.juz)} جزء كامل</div>
           <div class="muted">${s > 0 ? '🔥 ' + ar(s) + ' يوم ورا بعض' : 'لسه مفيش سلسلة'}</div>
