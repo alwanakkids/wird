@@ -935,42 +935,51 @@ function startQuiz(manual) {
   go('quiz');
 }
 
+function tailOf(v) {
+  const w = v[2].split(/\s+/).filter(Boolean);
+  if (w.length < 4) return null;
+  const cut = Math.max(1, Math.floor(w.length / 2));
+  return w.slice(cut).join(' ');
+}
+function randVerse() { return Q.ayahs[Math.floor(Math.random() * Q.ayahs.length)]; }
+
 function buildQuestion(k, type) {
   const [s, a] = k;
   const v = verseAt(s, a);
   const words = v[2].split(/\s+/).filter(Boolean);
-  const others = memList().filter(x => !(x[0] === s && x[1] === a));
+
   if (type === 0 && words.length > 3) {
     const cut = Math.max(1, Math.floor(words.length / 2));
     const head = words.slice(0, cut).join(' ');
     const right = words.slice(cut).join(' ');
     const opts = [right];
-    while (opts.length < 3) {
-      const o = others.length ? pick(others) : null;
-      const ov = o ? verseAt(o[0], o[1]) : null;
-      const ow = ov ? ov[2].split(/\s+/).filter(Boolean) : [];
-      if (ow.length > 3) { const c = Math.max(1, Math.floor(ow.length / 2)); const t = ow.slice(c).join(' '); if (!opts.includes(t)) opts.push(t); }
-      else if (opts.length > 6) break;
+    let guard = 0;
+    while (opts.length < 3 && guard++ < 60) {
+      const cand = tailOf(randVerse());
+      if (cand && cand !== right && !opts.includes(cand)) opts.push(cand);
     }
-    return { type: 'كمّل الآية', prompt: head + ' …', options: shuffle(opts), answer: right, verse: v };
+    while (opts.length < 3) opts.push(opts[0] + ' ' + opts[0]);
+    return { type: 'كمّل الآية', prompt: head + ' …', options: shuffle(opts.slice(0, 3)), answer: right, verse: v };
   }
+
   if (type === 1 && words.length > 2) {
     const idx = 1 + Math.floor(Math.random() * (words.length - 2));
     const right = words[idx];
-    const shown = words.map((w, i) => i === idx ? '⬜' : w).join(' ');
+    const shown = words.map((w, i) => (i === idx ? '⬜' : w)).join(' ');
     const opts = [right];
     let guard = 0;
-    while (opts.length < 3 && guard++ < 40) {
-      const o = others.length ? pick(others) : null;
-      const ov = o ? verseAt(o[0], o[1]) : null;
-      const ow = ov ? ov[2].split(/\s+/).filter(Boolean) : [];
-      const cand = ow.length ? pick(ow) : null;
+    while (opts.length < 3 && guard++ < 60) {
+      const ow = randVerse()[2].split(/\s+/).filter(Boolean);
+      const cand = ow[Math.floor(Math.random() * ow.length)];
       if (cand && cand !== right && !opts.includes(cand)) opts.push(cand);
     }
-    return { type: 'الكلمة الناقصة', prompt: shown, options: shuffle(opts), answer: right, verse: v };
+    while (opts.length < 3) opts.push('كلمة' + opts.length);
+    return { type: 'الكلمة الناقصة', prompt: shown, options: shuffle(opts.slice(0, 3)), answer: right, verse: v };
   }
+
   const opts = [surahName(s)];
-  while (opts.length < 3) {
+  let guard = 0;
+  while (opts.length < 3 && guard++ < 60) {
     const n = 1 + Math.floor(Math.random() * 114);
     const nm = surahName(n);
     if (nm && !opts.includes(nm)) opts.push(nm);
