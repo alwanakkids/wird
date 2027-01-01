@@ -1,4 +1,4 @@
-const V = 'wird-v1';
+const V = 'wird-v2';
 const AUDIO = 'wird-audio-v1';
 const ASSETS = [
   './', './index.html', './landing.html', './style.css', './app.js', './quran.json',
