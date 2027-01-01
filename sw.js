@@ -1,7 +1,7 @@
-const V = 'wird-v6';
+const V = 'wird-v7';
 const AUDIO = 'wird-audio-v1';
 const ASSETS = [
-  './', './index.html', './landing.html', './style.css?v=6', './app.js?v=6', './quran.json',
+  './', './index.html', './landing.html', './style.css?v=7', './app.js?v=7', './quran.json',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './shot-home.png', './shot-recite.png', './shot-progress.png', './shot-mushaf.png',
   './apple-touch-icon.png', './amiri.woff2', './cairo-400.woff2', './cairo-700.woff2'
 ];

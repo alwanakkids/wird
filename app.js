@@ -291,7 +291,9 @@ async function boot() {
   const h = (location.hash || '').replace('#/', '');
   go(['home', 'mushaf', 'recite', 'progress', 'settings'].includes(h) ? h : 'home');
   maybeQuizPrompt();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update().catch(() => {})).catch(() => {});
+  }
 }
 document.addEventListener('DOMContentLoaded', boot);
 
